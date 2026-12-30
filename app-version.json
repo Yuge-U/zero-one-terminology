@@ -2,7 +2,7 @@
   "schema": 1,
   "app": "TERMINOLOGY",
   "version": "1.0.2",
-  "buildId": "7c854056c02d0ad6fb91f7a25b331bac3d4214e2e6b189ab75667788c555c193",
+  "buildId": "a1ae9cac4f79365eb43e26baca45d3e8e9e1cc1a779b483187b80e0fcff229e0",
   "files": [
     {
       "path": "apple-touch-zero-one-180-20261007m.png",
@@ -42,7 +42,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "df6f3ff00e089e31d9cf17109c924888ca67b6258c56ad4fa9ef8d17956175e4"
+      "sha256": "40fac3382f9bc5e418d01650d52f523f27a21fa78895125cc289905da8895e97"
     },
     {
       "path": "learning-model.js",
@@ -110,7 +110,7 @@
     },
     {
       "path": "zero-one-connection.js",
-      "sha256": "75fd15f47ddd54abbceb21ae95ccff7dc139c8245d761d3d1f7be83f8594957c"
+      "sha256": "dd1f76091880fb794a068b074882c2f908a925e120fbe2e064afa31d4cc64c09"
     },
     {
       "path": "zero-one-update.css",
