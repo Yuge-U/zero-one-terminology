@@ -33,6 +33,19 @@ for(const [engine,type] of Object.entries(process.env.BROWSER_ENGINE==='chromium
  if(engine==='webkit')await context.addInitScript(()=>Object.defineProperty(navigator,'standalone',{value:true,configurable:true}));
  const page=await context.newPage();await page.goto(base+'?filter=keep#section');await page.waitForFunction(()=>window.zeroOneUpdater);if(swPath)await page.waitForFunction(()=>navigator.serviceWorker.controller);
  await record(engine,'first installation has no update notice',async()=>{await page.evaluate(()=>zeroOneUpdater.check(true));assert.equal(await page.locator('#zeroOneUpdateNotice:visible').count(),0);assert.equal(await page.evaluate(()=>fixtureLoaded),'A');});
+ await record(engine,'manual check bypasses the interval and reports network errors',async()=>{ // アイコンの実操作を確認します。
+   const icon=page.getByRole('button',{name:'最新版を確認する',exact:true}); // 読み上げ用の名前で特定します。
+   const status=page.locator('.zou-version [role="status"]'); // 操作位置での表示を読みます。
+   const rect=await icon.boundingBox(); // タッチ領域を取得します。
+   assert(rect&&rect.width>=44&&rect.height>=44); // タップしやすい寸法を保ちます。
+   const before=versionRequests; // 自動確認の直後から計測します。
+   await icon.click(); // 手動確認を開始します。
+   await status.filter({hasText:'最新版です'}).waitFor(); // 照合結果を待ちます。
+   assert(versionRequests>before); // 手動確認が通信したことを確かめます。
+   failVersion=true; // 配信元の一時障害を再現します。
+   try{await icon.click();await status.filter({hasText:'確認できませんでした'}).waitFor();}finally{failVersion=false;} // 通信失敗を最新版と誤表示させません。
+   assert.equal(await page.evaluate(()=>fixtureLoaded),'A'); // 確認時は開いている画面を保ちます。
+ }); // 手動確認の検査を終えます。
  await page.evaluate(async()=>{localStorage.setItem('msal.synthetic.account','signed-in-sentinel');localStorage.setItem('user.plan','{"name":"saved","version":1}');sessionStorage.setItem('msal.synthetic.session','session-sentinel');await(await caches.open('other-app-owned')).put('./other-app',new Response('keep'));await new Promise((resolve,reject)=>{const request=indexedDB.open('update-data',1);request.onupgradeneeded=()=>request.result.createObjectStore('records');request.onerror=()=>reject(request.error);request.onsuccess=()=>{const db=request.result,tx=db.transaction('records','readwrite');tx.objectStore('records').put({id:'saved',content:[1,2,3]},'plan');tx.oncomplete=()=>{db.close();resolve();};};});});
  await page.locator('#draft').fill('unsaved draft');const retained=await context.newPage();await retained.goto(base);await retained.waitForFunction(()=>window.zeroOneUpdater);await retained.locator('#draft').fill('retained draft');
  stage=1;await page.evaluate(()=>zeroOneUpdater.check(true));assert.equal(await page.evaluate(()=>explicitWorkerUpdates),0,'Notification must not explicitly update the worker');
