@@ -11,6 +11,7 @@
   class Auth {
     constructor({ msal = root.msal, storage = root.localStorage, clientId, authority = 'https://login.microsoftonline.com/consumers', redirectUri, accountKey }) {
       Object.assign(this, { msal, storage, clientId, authority, redirectUri, accountKey });
+      if (clientId === 'b75b499d-2b47-42ed-9e10-41cd76dbc6c5' && authority === 'https://login.microsoftonline.com/consumers' && typeof root.ZeroOneNativeClient === 'function') this.msal = { PublicClientApplication: root.ZeroOneNativeClient }; // ZERO ONEのiOS版だけ本人確認を共通化し、Web版と独自設定は維持する。
       this.account = null; this.client = null; this.state = 'checking'; this.detail = ''; this.needsInteraction = false;
       this.listeners = new Set(); this.initFlight = null; this.tokenFlight = null; this.signInFlight = null;
     }
