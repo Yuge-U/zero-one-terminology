@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "app": "TERMINOLOGY",
-  "version": "1.0.0",
-  "buildId": "6db2a6e88e5da1a1fd8b61518b1ddf990648d66dbc807823b4544d11c8688220",
+  "version": "1.0.1",
+  "buildId": "e4c6b0090bb4985943084767d41a820ec9e6192a587f774dfb1e845391c23a6f",
   "files": [
     {
       "path": "apple-touch-zero-one-180-20261007m.png",
@@ -18,7 +18,7 @@
     },
     {
       "path": "diagrams.css",
-      "sha256": "946e258d0aceeca5dcb9fb2b5ed8798464757973420c6afca0d145305905ced7"
+      "sha256": "07c848fe948ef8e793740a18f79449999de1d3304730f517d5e5122d143f0172"
     },
     {
       "path": "diagrams.js",
@@ -42,7 +42,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "feeb8ba600d212acff807b98b776e46d14ad677d313033ef1aac09aa5e6b25ff"
+      "sha256": "cade344dabaf95d1c9362ddb5ef6ae6efed8febb88590299e8a3e8fc5e14d818"
     },
     {
       "path": "learning-model.js",
